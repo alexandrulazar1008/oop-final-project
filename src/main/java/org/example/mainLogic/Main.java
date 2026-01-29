@@ -1,6 +1,4 @@
-package org.example;
-
-import org.example.mainLogic.Controller;
+package org.example.mainLogic;
 
 public class Main {
     public static void main(String[] args) {
