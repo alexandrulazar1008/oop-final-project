@@ -33,7 +33,8 @@ public class Database {
     }
     public void addResourceGroup(ResourceGroup resourceGroup) {
         this.resourceGroups.add(resourceGroup);
-        getServer(resourceGroup.getIpAddress()).attachGroup(resourceGroup);
+        if(getServer(resourceGroup.getIpAddress()) != null)
+            getServer(resourceGroup.getIpAddress()).attachGroup(resourceGroup);
     }
     public void addResourceGroups(Set<ResourceGroup> resourceGroups) {
         this.resourceGroups.addAll(resourceGroups);
