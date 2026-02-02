@@ -1,4 +1,4 @@
-package org.example.factory;
+package org.example.factories;
 
 import org.example.alerts.Alert;
 import org.example.enums.AlertType;
@@ -14,9 +14,10 @@ import org.example.operators.Admin;
 import org.example.operators.Operator;
 import org.example.operators.User;
 
-public class Factoy {
+public class InfrastructureFactory {
+    public MemberFactory memberFactory = new MemberFactory();
 
-    public static Location createLocation(String[] properties) {
+    public Location createLocation(String[] properties) {
         Location.LocationBuilder locationBuilder = new Location.LocationBuilder(properties[4]);
         if(!properties[5].isEmpty())
             locationBuilder.setCity(properties[5]);
@@ -30,7 +31,7 @@ public class Factoy {
         return locationBuilder.build();
     }
 
-    public static User createMemberForServer(String[] properties) {
+    public User createMemberForServer(String[] properties) {
         if(properties[10].equals("Admin"))
             return new Admin(properties[9], properties[10], properties[11], properties[12], Integer.parseInt(properties[13]));
         else if(properties[10].equals("Operator"))
@@ -39,7 +40,7 @@ public class Factoy {
             return new User(properties[9], properties[10], properties[11]);
     }
 
-    public static Server createServer(String[] properties, int lineNumber) throws MissingIpAddressException, UserException, LocationException {
+    public Server createServer(String[] properties, int lineNumber) throws MissingIpAddressException, UserException, LocationException {
         if(properties[2].isEmpty())
             throw new MissingIpAddressException("ADD SERVER: MissingIpAddressException: Server IP Address was not provided. ## line no: " + lineNumber + "\n");
         if(properties[9].isEmpty() || properties[10].isEmpty())
@@ -66,25 +67,25 @@ public class Factoy {
         return serverBuilder.build();
     }
 
-    public static ResourceGroup createGroup(String[] properties, int lineNumber) throws MissingIpAddressException {
+    public ResourceGroup createGroup(String[] properties, int lineNumber) throws MissingIpAddressException {
         if(properties.length <= 1 || properties[1].isEmpty())
             throw new MissingIpAddressException("ADD GROUP: MissingIpAddressException: Server IP Address was not provided. ## line no: " + lineNumber + "\n");
         return new ResourceGroup(properties[1]);
     }
 
-    public static User createMember(String[] properties, int lineNumber) throws MissingIpAddressException {
+    public User createMember(String[] properties, int lineNumber) throws MissingIpAddressException {
         if(properties.length <= 1 || properties[1].isEmpty())
             throw new MissingIpAddressException("ADD MEMBER: MissingIpAddressException: Server IP Address was not provided. ## line no: " + lineNumber + "\n");
 
         if(properties[3].equals("Admin"))
-            return new Admin(properties[2], properties[3], properties[4], properties[5], Integer.parseInt(properties[6]));
+            return memberFactory.create(properties[2], properties[3], properties[4], properties[5], Integer.parseInt(properties[6]));
         else if (properties[3].equals("Operator"))
-            return new Operator(properties[2], properties[3], properties[4], properties[5]);
+            return memberFactory.create(properties[2], properties[3], properties[4], properties[5], 0);
         else
-            return new User(properties[2], properties[3], properties[4]);
+            return memberFactory.create(properties[2], properties[3], properties[4], "User", 0);
     }
 
-    public static Alert createAlert(String[] properties) {
+    public  Alert createAlert(String[] properties) {
         return new Alert(AlertType.valueOf(properties[1]), Severity.valueOf(properties[2]), properties[4], properties[3]);
     }
 }

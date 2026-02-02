@@ -5,10 +5,10 @@ import org.example.enums.Severity;
 import org.example.monitoring.ResourceGroup;
 
 public class Alert {
-    private AlertType type;
-    private Severity severity;
-    private String message;
-    private String ipAddress;
+    private final AlertType type;
+    private final Severity severity;
+    private final String message;
+    private final String ipAddress;
     private ResourceGroup resourceGroup;
 
     public Alert(AlertType type, Severity severity, String message, String ipAddress) {

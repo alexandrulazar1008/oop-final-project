@@ -2,26 +2,21 @@ package org.example.infrastructure;
 
 import org.example.alerts.Alert;
 import org.example.enums.ServerStatus;
-import org.example.exceptions.LocationException;
-import org.example.exceptions.MissingIpAddressException;
-import org.example.exceptions.UserException;
 import org.example.monitoring.ResourceGroup;
-import org.example.operators.Admin;
-import org.example.operators.Operator;
 import org.example.operators.User;
 
 public class Server {
-    // parametri obligatorii
-    private String ipAddress;
-    private Location location;
-    private User owner;
+    // mandatory properties
+    private final String ipAddress;
+    private final Location location;
+    private final User owner;
 
-    // parametri optionali
-    private String hostname;
-    private ServerStatus status;
-    private Integer cpuCores;
-    private Integer ramGB;
-    private Integer storageGB;
+    // optional properties
+    private final String hostname;
+    private final ServerStatus status;
+    private final Integer cpuCores;
+    private final Integer ramGB;
+    private final Integer storageGB;
 
     private ResourceGroup resourceGroup;
 
@@ -54,9 +49,9 @@ public class Server {
 
 
     public static class ServerBuilder {
-        private String ipAddress;
-        private Location location;
-        private User owner;
+        private final String ipAddress;
+        private final Location location;
+        private final User owner;
         private String hostname;
         private ServerStatus status;
         private Integer cpuCores;

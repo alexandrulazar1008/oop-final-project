@@ -1,9 +1,9 @@
 package org.example.operators;
 
 public class User {
-    protected String name;
-    protected String role;
-    protected String email;
+    protected final String name;
+    protected final String role;
+    protected final String email;
 
     public User(String name, String role, String email) {
         this.name = name;
@@ -16,8 +16,5 @@ public class User {
     }
     public String getRole() {
         return this.role;
-    }
-    public String getEmail() {
-        return this.email;
     }
 }

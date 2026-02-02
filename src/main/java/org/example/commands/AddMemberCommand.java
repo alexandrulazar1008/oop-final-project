@@ -4,9 +4,9 @@ import org.example.database.Database;
 import org.example.operators.User;
 
 public class AddMemberCommand extends Command {
-    private Database database;
-    private String ipAddress;
-    private User member;
+    private final Database database;
+    private final String ipAddress;
+    private final User member;
 
     public AddMemberCommand(Database database, String ipAddress, User member) {
         this.database = database;

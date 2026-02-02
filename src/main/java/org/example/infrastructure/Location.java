@@ -2,13 +2,13 @@ package org.example.infrastructure;
 
 public class Location {
     // parametri obligatorii
-    private String country;
+    private final String country;
 
     // parametri optionali
-    private String city;
-    private String address;
-    private Double latitude;
-    private Double longitude;
+    private final String city;
+    private final String address;
+    private final Double latitude;
+    private final Double longitude;
 
     private Location(LocationBuilder locationBuilder) {
         this.country = locationBuilder.country;
@@ -19,7 +19,7 @@ public class Location {
     }
 
     public static class LocationBuilder {
-        private String country;
+        private final String country;
         private String city;
         private String address;
         private Double latitude;

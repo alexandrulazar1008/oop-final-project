@@ -5,8 +5,8 @@ import org.example.database.Database;
 
 
 public class AddAlertCommand extends Command {
-    private Database database;
-    private Alert alert;
+    private final Database database;
+    private final Alert alert;
 
     public AddAlertCommand(Database database, Alert alert) {
         this.database = database;

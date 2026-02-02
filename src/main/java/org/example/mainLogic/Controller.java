@@ -14,7 +14,7 @@ import org.example.database.Database;
 import org.example.exceptions.LocationException;
 import org.example.exceptions.MissingIpAddressException;
 import org.example.exceptions.UserException;
-import org.example.factory.Factoy;
+import org.example.factories.InfrastructureFactory;
 import org.example.infrastructure.Server;
 import org.example.monitoring.ResourceGroup;
 import org.example.operators.User;
@@ -29,7 +29,8 @@ import java.nio.file.StandardOpenOption;
 import java.util.Scanner;
 
 public class Controller {
-    private Database database = Database.getInstance();
+    private final Database database = Database.getInstance();
+    private final InfrastructureFactory infrastructureFactory = new InfrastructureFactory();
 
     public void checkForExceptionsFindGroup(String[] properties, int lineNumber) throws MissingIpAddressException {
         if(properties.length <= 1 || properties[1].isEmpty())
@@ -73,12 +74,12 @@ public class Controller {
                 try {
                     switch (words[0]) {
                         case "ADD SERVER":
-                            Server server = Factoy.createServer(words, lineNumber);
+                            Server server = infrastructureFactory.createServer(words, lineNumber);
                             Command addServerCommand = new AddServerCommand(database, server);
                             outputMessage = addServerCommand.execute();
                             break;
                         case "ADD GROUP":
-                            ResourceGroup group = Factoy.createGroup(words, lineNumber);
+                            ResourceGroup group = infrastructureFactory.createGroup(words, lineNumber);
                             Command addGroupCommand = new AddGroupCommand(database, group);
                             outputMessage = addGroupCommand.execute();
                             break;
@@ -93,7 +94,7 @@ public class Controller {
                             outputMessage = removeGroupCommand.execute();
                             break;
                         case "ADD MEMBER":
-                            User member = Factoy.createMember(words, lineNumber);
+                            User member = infrastructureFactory.createMember(words, lineNumber);
                             Command addMemberCommand = new AddMemberCommand(database, words[1], member);
                             outputMessage = addMemberCommand.execute();
                             break;
@@ -108,7 +109,7 @@ public class Controller {
                             outputMessage = removeMemberCommand.execute();
                             break;
                         case "ADD EVENT":
-                            Alert alert = Factoy.createAlert(words);
+                            Alert alert = infrastructureFactory.createAlert(words);
                             Command addAlertCommand = new AddAlertCommand(database, alert);
                             outputMessage = addAlertCommand.execute();
                             break;

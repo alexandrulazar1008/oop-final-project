@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ResourceGroup {
-    private List<User> members;
-    private String ipAddress;
+    private final List<User> members;
+    private final String ipAddress;
 
     public ResourceGroup(String ipAddress) {
         this.ipAddress = ipAddress;

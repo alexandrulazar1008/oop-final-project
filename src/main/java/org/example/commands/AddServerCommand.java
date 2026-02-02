@@ -4,8 +4,8 @@ import org.example.database.Database;
 import org.example.infrastructure.Server;
 
 public class AddServerCommand extends Command {
-    private Database database;
-    private Server server;
+    private final Database database;
+    private final Server server;
 
     public AddServerCommand(Database database, Server server) {
         this.database = database;

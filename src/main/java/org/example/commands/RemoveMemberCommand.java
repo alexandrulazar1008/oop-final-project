@@ -3,10 +3,10 @@ package org.example.commands;
 import org.example.database.Database;
 
 public class RemoveMemberCommand extends Command {
-    private Database database;
-    private String ipAddress;
-    private String name;
-    private String role;
+    private final Database database;
+    private final String ipAddress;
+    private final String name;
+    private final String role;
 
     public RemoveMemberCommand(Database database, String ipAddress, String name, String role) {
         this.database = database;

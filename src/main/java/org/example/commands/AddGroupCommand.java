@@ -4,8 +4,8 @@ import org.example.database.Database;
 import org.example.monitoring.ResourceGroup;
 
 public class AddGroupCommand extends Command {
-    private Database database;
-    private ResourceGroup group;
+    private final Database database;
+    private final ResourceGroup group;
 
     public AddGroupCommand(Database database, ResourceGroup group) {
         this.database = database;

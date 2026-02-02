@@ -3,8 +3,8 @@ package org.example.commands;
 import org.example.database.Database;
 
 public class FindGroupCommand extends Command {
-    private Database database;
-    private String ipAddress;
+    private final Database database;
+    private final String ipAddress;
 
     public FindGroupCommand(Database database, String ipAddress) {
         this.database = database;
