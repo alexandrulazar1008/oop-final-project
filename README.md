@@ -19,7 +19,7 @@ Mentiuni importante privind implementarea:
   - Genericitate: de exemplu in `ResourceGroup` List<User> members
 - Folosirea a 5 design pattern-uri diferite: 
   - Singleton
-  - Factory
+  - Factory Method
   - Builder
   - Command
   - Observer
@@ -66,7 +66,7 @@ Astfel aceste clase folosesc design pattern-ul Builder prin crearea unui constru
 
 Crearea serverelor, grupurilor si a membrilor se face in clasa `InfrastructureFactory` pe baza variabilei properties[] dat ca parametru metodelor pentru crearea fiecarei clase.
 
-Astfel am folosit design pattern-ul Factory in doua moduri distincte:
+Astfel am folosit design pattern-ul Factory Method in doua moduri distincte:
 - prin clasa `InfrastructureFactory`
 - prin clasa `MemberFactory`
 
@@ -85,20 +85,20 @@ Clasa `Server` contine metodele attachGroup si notifyObserver care sunt apelate 
 
 ### Command
 
-Am folosit acest design pattern pentru a fi mai clar ce comenzi se apeleaza si ce face fiecare functie in parte.
+Am folosit acest design pattern pentru a reprezenta fiecare operatiune ca un obiect independent (cu metoda `execute()`), astfel încât să fie clar care comenzi pot fi apelate, in ce ordine si in ce context, iar clasele ce le invoca sa fie decuplate de implementarile efective ale actiunilor.
 
 ### Singleton
 
 Am folosit acest design pattern pentru a fi sigur ca exista doar un database. Acesta asigura si faptul ca toate metodele din toate clasele care au o referinta la database actioneaza asupra aceleasi instante.
 
-### Factory
+### Factory Method
 
-Am folosit acest design pattern pentru a-mi fi mai usor sa creez obiecte si membri in functie de tipul de obiect sau rol.
+Am folosit acest design pattern pentru a lasa subclasele sa decida ce clasa sa instantieze. Astfel am putut sa creez mai usor membri in functie de rolul lor sau obiecte in functie de clasa lor.
 
 ### Builder
 
-Am folosit acest design pattern pentru a putea crea anumite obiecte de tip Server sau Location care nu au unele atribute.
+Am folosit acest design pattern pentru a putea crea anumite obiecte de tip Server sau Location care au unele atribute optionale, astfel nu trebuie sa creez cate un constructor pentru fiecare posibilitate de atribute care nu sunt specificate.
 
 ### Observer
 
-Am folosit acest design pattern pentru a permite grupurilor sa afle cand apare o alerta pe server si sa o gestioneze cu usurinta.
+Am folosit acest design pattern pentru a arata relatia dintre clasele server si resourcegroup. Acesta permite grupurilor sa afle cand apare o alerta pe server si sa o gestioneze cu usurinta. Serverul notifica observatorii chiar daca nu stie cine sunt acestia.
